@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stemplių dvaras</title>
+<meta name="description" content="Medinis dvaro namas liepų alėjos gale. Žemaitijoje, prie Ašvos, nuo 1812 metų.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1c3a">
+<meta property="og:title" content="Stemplių dvaras">
+<meta property="og:description" content="Trisdešimt du pastatai. Liko trys.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1c3a'/%3E%3Cpath d='M10 6h12v20H10z' fill='%23ffb45e'/%3E%3Cpath d='M15.2 6h1.6v20h-1.6zM10 15h12v1.6H10z' fill='%230b1c3a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<header id="hud">
+  <div id="marks" aria-hidden="true"></div>
+  <p><b id="count">32</b> <span>pastatai</span></p>
+</header>
+<button id="snd" type="button" aria-pressed="false"><span>Įjungti garsą</span></button>
+
+<main>
+  <section class="hero" data-k="0">
+    <div class="pin">
+      <h1>Stemplių<br>dvaras</h1>
+      <div class="foot">
+        <p>Medinis namas liepų alėjos gale. Žemaitijoje, prie Ašvos, nuo 1812&nbsp;metų.</p>
+        <p class="cue">Slinkite alėja</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" data-k="1"><div class="pin"><article>
+    <p class="yr">1820</p><h2>Keturi sūnūs, keturi dvarai</h2>
+    <p>Grafas Jurgis Pliateris padalijo Švėkšnos valdas sūnums. Stemplės atiteko Kazimierui. Dvare buvo 32&nbsp;pastatai: arklidės, ledainė, vyno rūsys, spirito varykla.</p>
+  </article></div></section>
+
+  <section class="ch" data-k="2"><div class="pin"><article>
+    <p class="yr">1836–1848</p><h2>Poeto langas</h2>
+    <p>Mirus bičiuliui Jurgiui Pliateriui, Simonas Stanevičius persikėlė į Stemples ir čia tvarkė jo biblioteką. Jau sirgdamas, praleido čia paskutinius dvylika metų.</p>
+    <blockquote>Tarp žemaičių vis atgijo<br>Garbė tėvų ir liežuvis,<br>Meilė tarp jų išsiliejo,<br>Prasidžiugo ir lietuvis.<cite>S. Stanevičius, „Šlovė žemaičių“, 1823</cite></blockquote>
+  </article></div></section>
+
+  <section class="ch" data-k="3"><div class="pin"><article>
+    <p class="yr">1863</p><h2>Gegužės rūkas</h2>
+    <p>Prie Stemplių Boleslovo Dluskio vadovaujami sukilėliai susikovė su Rusijos kariuomenės daliniu.</p>
+  </article></div></section>
+
+  <section class="ch" data-k="4"><div class="pin"><article>
+    <p class="yr">1918</p><h2>Parašas iš Stemplių</h2>
+    <p>Šiame kaime gimęs Kazimieras Šaulys pasirašė Vasario 16-osios Aktą. 1932&nbsp;metais jis padėjo giminaičiui Juozui Alminauskiui nusipirkti dvarą.</p>
+  </article></div></section>
+
+  <section class="ch long" data-k="5"><div class="pin"><article>
+    <p class="yr">1948</p><h2>Užgeso langai</h2>
+    <p>Juozą Alminauską su šeima ištrėmė į Sibirą. Iš 32&nbsp;pastatų ilgainiui liko trys.</p>
+  </article></div></section>
+
+  <section class="ch" data-k="6"><div class="pin"><article>
+    <p class="yr">1949–1961</p><h2>Pirmas skambutis</h2>
+    <p>Dvaro name įsikūrė mokykla. Ten, kur gyveno Stanevičius, vaikai mokėsi skaityti.</p>
+  </article></div></section>
+
+  <section class="ch" data-k="7"><div class="pin"><article>
+    <p class="yr">Šiandien</p><h2>Trys tebestovi</h2>
+    <p>Atkūrus nepriklausomybę, dvaras grąžintas Alminauskių šeimai. Išliko ponų namas, svirnas ir plūkto molio tvartas. Po liepomis stovi aviliai, ant svirno stogo – gandralizdis.</p>
+  </article></div></section>
+
+  <section class="explore" data-k="8">
+    <div id="pad" tabindex="0" role="application" aria-label="Dvaro vaizdas. Sukite braukdami arba rodyklėmis."></div>
+    <div class="panel">
+      <h2>Apeikite dvarą</h2>
+      <p>Braukite į šonus, kad pasuktumėte vaizdą.</p>
+      <div class="seasons" role="group" aria-label="Metų laikas">
+        <button type="button" data-season="dusk" aria-pressed="false">Žiema</button>
+        <button type="button" data-season="spring" aria-pressed="false">Pavasaris</button>
+        <button type="button" data-season="summer" aria-pressed="true">Vasara</button>
+        <button type="button" data-season="autumn" aria-pressed="false">Ruduo</button>
+      </div>
+      <button type="button" id="all" aria-pressed="false">Parodyti visus 32</button>
+    </div>
+  </section>
+
+  <div class="paper">
+    <section class="real">
+      <h2>O taip jis atrodo iš tikrųjų</h2>
+      <figure class="wide"><img src="img/namas.jpg" width="1280" height="720" loading="lazy" alt="Oranžinis medinis dvaro namas su baltu antro aukšto frontonu ir įstiklinta veranda"><figcaption><b>Ponų namas</b> Pastatytas 1812&nbsp;m. ant lauko akmenų pamato. Valstybės saugomas.</figcaption></figure>
+      <div class="pair">
+        <figure><img src="img/svirnas.jpg" width="1280" height="853" loading="lazy" alt="Pilkas medinis svirnas su gandralizdžiu ant stogo kraigo"><figcaption><b>Svirnas</b> XIX&nbsp;a. pirmoji pusė. Ant kraigo – gandralizdis.</figcaption></figure>
+        <figure><img src="img/aleja.jpg" width="1280" height="853" loading="lazy" alt="Senų liepų alėja su mėlynais aviliais"><figcaption><b>Liepų alėja</b> Dvaro laikų liepos, po jomis – bitynas.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="where">
+      <h2>Kelias į Stemples</h2>
+      <p>Dvaras stovi prie Švėkšnos–Kvėdarnos kelio, apie 10&nbsp;km nuo Švėkšnos, Šilutės rajone. Tai privati valda, todėl dėl apsilankymo susitarkite iš anksto.</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Stempli%C5%B3+dvaras" rel="noopener">Atidaryti žemėlapyje</a>
+    </section>
+
+    <footer>
+      <details><summary>Šaltiniai ir nuotraukos</summary>
+        <p>Trimatis vaizdas sukurtas pagal 2016&nbsp;m. nuotraukas. Dvidešimt devynių neišlikusių pastatų vietos ir formos yra įsivaizduotos.</p>
+        <p>Istorija: <a href="https://zemaitiuzeme.lt/aktualijos/stempliu-dvaras-kuriame-paskutiniuosius-savo-gyvenimo-metus-praleido-simonas-stanevicius/">Žemaičių žemė</a>, <a href="https://vle.lt/straipsnis/stemples">Visuotinė lietuvių enciklopedija</a>, <a href="https://www.silutesknygininkai.lt/stempliu-dvaras/">Šilutės F.&nbsp;Bajoraičio biblioteka</a>. Eilės: <a href="http://antologija.lt/text/simonas-stanevicius-sesios-pasakos">antologija.lt</a>.</p>
+        <p>Nuotraukos: Manorku, <a href="https://lt.wikipedia.org/wiki/Stempli%C5%B3_dvaras">Vikipedija</a>, <a href="https://www.gnu.org/licenses/fdl-1.3.html">GFDL</a>.</p>
+      </details>
+    </footer>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
